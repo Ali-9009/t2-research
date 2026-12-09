@@ -32,7 +32,7 @@ const figtree = Figtree({
 ========================================== */
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://pursuite-gamma.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://t2-research-bice.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -76,10 +76,10 @@ export const metadata: Metadata = {
 
     images: [
       {
-        url: "/assets-t/og-image.png",
+        url: new URL("/assets-t/og-image.png", siteUrl).href,
         width: 1200,
         height: 630,
-        type: "image/jpeg",
+        type: "image/png",
         alt: "T² Research Labs — Premium Research Peptides",
       },
     ],
@@ -93,7 +93,7 @@ export const metadata: Metadata = {
     description:
       "Evidence. Integrity. Innovation. Discover our research peptide collection.",
 
-    images: ["/assets-t/og-image.png"],
+    images: [new URL("/assets-t/og-image.png", siteUrl).href],
   },
 };
 
