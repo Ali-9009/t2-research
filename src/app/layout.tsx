@@ -77,8 +77,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: new URL("/assets-t/og-image.png", siteUrl).href,
-        width: 1200,
-        height: 630,
+        width: 1734,
+        height: 907,
         type: "image/png",
         alt: "T² Research Labs — Premium Research Peptides",
       },
