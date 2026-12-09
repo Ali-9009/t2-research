@@ -404,7 +404,7 @@ export default function Hero() {
       const vial = vialRefs.current[index];
       const state = states[index];
 
-      if (!vial) return () => {};
+     if (!vial) return () => undefined;
 
       let offsetX = 0;
       let offsetY = 0;
