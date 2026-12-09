@@ -76,10 +76,10 @@ export const metadata: Metadata = {
 
     images: [
       {
-        url: new URL("/assets-t/og-image.png", siteUrl).href,
-        width: 1734,
-        height: 907,
-        type: "image/png",
+        url: new URL("/assets-t/og-preview-v3.jpg", siteUrl).href,
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
         alt: "T² Research Labs — Premium Research Peptides",
       },
     ],
@@ -93,7 +93,7 @@ export const metadata: Metadata = {
     description:
       "Evidence. Integrity. Innovation. Discover our research peptide collection.",
 
-    images: [new URL("/assets-t/og-image.png", siteUrl).href],
+    images: [new URL("/assets-t/og-preview-v3.jpg", siteUrl).href],
   },
 };
 
