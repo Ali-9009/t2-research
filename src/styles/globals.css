@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* ==========================================
+   THEME — T² RESEARCH LABS
+========================================== */
+
+@theme inline {
+  /* Brand Colors */
+
+  --color-primary: #0dc3ea;
+  --color-primary-dark: #007f9c;
+  --color-primary-light: #67dff5;
+
+  --color-secondary: #080808;
+  --color-secondary-dark: #000000;
+  --color-secondary-light: #252a30;
+
+  --color-accent: #e5f8fd;
+  --color-accent-light: #f2fbfe;
+
+  /* Neutral Colors */
+
+  --color-background: #ffffff;
+  --color-surface: #f5f9fb;
+  --color-text: #080808;
+  --color-muted: #647078;
+  --color-silver: #a0aab4;
+  --color-border: #e1e8ed;
+
+  /* Dark Colors */
+
+  --color-dark: #080808;
+  --color-dark-surface: #14191e;
+  --color-dark-border: #293139;
+
+  /* Typography */
+
+  --font-heading: var(--font-raleway);
+  --font-sans: var(--font-figtree);
+}
+
+/* ==========================================
+   BASE STYLES
+========================================== */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-text font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+
+  button,
+  a {
+    @apply transition-colors duration-300;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-secondary);
+  }
+}
+
+/* ==========================================
+   REUSABLE COMPONENTS
+========================================== */
+
+@layer components {
+  .section-heading {
+    @apply font-heading text-text font-bold;
+
+    font-size: clamp(2rem, 4.5vw, 3.625rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+}

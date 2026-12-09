@@ -1,0 +1,255 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import Marquee from "react-fast-marquee";
+import { ArrowUpRight, FileCheck2, QrCode, FlaskConical } from "lucide-react";
+
+import { products } from "@/data/products";
+
+type Report = {
+  id: string;
+  name: string;
+  strength: string;
+};
+
+const chromatograms = [
+  "M0 65 C12 58 18 72 30 65 S48 58 58 65 S75 72 85 64 S100 58 110 65 L135 65 C150 65 151 12 163 12 S176 65 190 65 L240 65",
+
+  "M0 65 C15 65 19 58 28 65 S45 70 55 65 L85 65 C96 65 100 46 110 46 S125 65 136 65 C149 65 150 8 162 8 S177 65 192 65 L240 65",
+
+  "M0 65 C12 62 18 70 30 65 L60 65 C70 65 74 52 82 52 S93 65 104 65 L143 65 C154 65 156 17 166 17 S180 65 193 65 L240 65",
+
+  "M0 65 C15 59 22 70 35 65 S55 60 65 65 L100 65 C111 65 113 53 121 53 S132 65 142 65 C155 65 157 10 169 10 S183 65 198 65 L240 65",
+];
+
+function Chromatogram({ index }: { index: number }) {
+  const path = chromatograms[index % chromatograms.length];
+
+  return (
+    <figure className="relative isolate overflow-hidden rounded-xl border border-primary/10 bg-linear-to-br from-white to-accent-light/80 px-2 pt-3 pb-2">
+      <svg
+        viewBox="0 0 240 82"
+        role="img"
+        aria-label="Illustrative chromatogram, not measured laboratory data"
+        className="h-[76px] w-full overflow-visible sm:h-[85px]"
+      >
+        {/* Laboratory Chart Grid */}
+        {[12, 30, 48, 66].map((y) => (
+          <line
+            key={y}
+            x1="0"
+            y1={y}
+            x2="240"
+            y2={y}
+            stroke="var(--color-primary-dark)"
+            strokeOpacity="0.12"
+            strokeWidth="0.8"
+            strokeDasharray="4 4"
+          />
+        ))}
+
+        {/* Chart Area */}
+        <path
+          d={`${path} L240 80 L0 80 Z`}
+          fill="var(--color-primary)"
+          fillOpacity="0.12"
+        />
+
+        {/* Chromatogram Line */}
+        <path
+          d={path}
+          fill="none"
+          stroke="var(--color-primary-dark)"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+
+        {/* Fine Highlight */}
+        <path
+          d={path}
+          fill="none"
+          stroke="var(--color-primary)"
+          strokeWidth="0.7"
+          strokeLinecap="round"
+        />
+      </svg>
+    </figure>
+  );
+}
+
+function ReportCard({ report, index }: { report: Report; index: number }) {
+  return (
+    <article className="group relative isolate mx-2 flex h-full w-[250px] shrink-0 flex-col overflow-hidden rounded-2xl border border-primary/15 bg-linear-to-br from-white via-white to-accent-light/80 p-4 shadow-[0_3px_12px_rgba(0,127,156,0.04)] transition-colors duration-500 hover:border-primary/40 sm:mx-2.5 sm:w-[290px] sm:p-5">
+      {/* Report Header */}
+      <div className="flex items-center justify-between gap-3 mb-2">
+        {/* Product Information */}
+        <h3
+          title={report.name}
+          className="truncate font-heading text-xl font-bold leading-tight tracking-tight text-secondary"
+        >
+          {report.name}
+        </h3>
+
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-primary/10 bg-accent-light text-primary-dark transition-colors duration-300 group-hover:bg-primary/15">
+          <FileCheck2 size={20} strokeWidth={1.6} aria-hidden="true" />
+        </span>
+      </div>
+
+      {/* Analytical Chart */}
+      <Chromatogram index={index} />
+
+      {/* Report Details */}
+      <dl className="mt-3 divide-y divide-border font-sans text-xs sm:text-sm">
+        <div className="flex items-center justify-between gap-2 py-2">
+          <dt className="text-muted">Report Type</dt>
+
+          <dd className="font-semibold text-secondary">COA</dd>
+        </div>
+      </dl>
+
+      {/* Card Footer */}
+      <footer className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-3">
+        <span className="font-sans text-xs font-medium text-muted">
+          Laboratory Documentation
+        </span>
+
+        <QrCode
+          size={21}
+          strokeWidth={1.7}
+          className="text-primary-dark"
+          aria-hidden="true"
+        />
+      </footer>
+    </article>
+  );
+}
+
+export default function LaboratoryTransparency() {
+  const [reducedMotion, setReducedMotion] = useState(true);
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const update = () => setReducedMotion(query.matches);
+
+    update();
+
+    query.addEventListener("change", update);
+
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  /* Generate Reports From Product Catalog */
+  const reports: Report[] = products
+    .filter((product) => product.active !== false)
+    .flatMap((product) =>
+      product.variants.map((variant, index) => ({
+        id: `${product.slug}-${index}`,
+        name: product.name,
+        strength: variant.strength ?? "Standard",
+      }))
+    );
+
+  /* Divide Reports Into Two Rows */
+  const firstRow = reports.filter((_, index) => index % 2 === 0);
+  const secondRow = reports.filter((_, index) => index % 2 !== 0);
+
+  return (
+    <section
+      aria-labelledby="laboratory-heading"
+      className="relative isolate overflow-hidden bg-linear-to-br from-accent-light via-white to-primary/10 px-4 py-12 sm:px-6 md:py-16 lg:px-8"
+    >
+      <div className="mx-auto max-w-7xl">
+        {/* Section Header */}
+        <header
+          data-aos="fade-up"
+          className="mx-auto mb-8 max-w-3xl text-center sm:mb-10"
+        >
+          <h2 id="laboratory-heading" className="section-heading">
+            Science Behind <span className="text-primary">Every Vial.</span>
+          </h2>
+
+          <p className="mx-auto mt-3 max-w-xl font-sans text-md leading-relaxed text-muted md:text-xl">
+            Explore our compounds and their laboratory documentation.
+          </p>
+        </header>
+
+        {/* Double Report Marquee */}
+        <div
+          data-aos="fade-up"
+          data-aos-delay="100"
+          className="relative min-w-0 overflow-hidden"
+        >
+          <div
+            className={`space-y-4 sm:space-y-5 ${
+              reducedMotion
+                ? ""
+                : "mask-[linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] sm:mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+            }`}
+          >
+            {[
+              {
+                items: firstRow,
+                direction: "left" as const,
+                speed: 28,
+              },
+              {
+                items: secondRow,
+                direction: "right" as const,
+                speed: 25,
+              },
+            ].map((row) =>
+              row.items.length > 0 ? (
+                reducedMotion ? (
+                  <div
+                    key={row.direction}
+                    className="flex overflow-x-auto py-1"
+                  >
+                    {row.items.map((report, index) => (
+                      <ReportCard
+                        key={report.id}
+                        report={report}
+                        index={index}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <Marquee
+                    key={row.direction}
+                    direction={row.direction}
+                    speed={row.speed}
+                    pauseOnHover
+                    autoFill
+                    gradient={false}
+                    className="py-1"
+                  >
+                    {row.items.map((report, index) => (
+                      <ReportCard
+                        key={report.id}
+                        report={report}
+                        index={index}
+                      />
+                    ))}
+                  </Marquee>
+                )
+              ) : null
+            )}
+          </div>
+        </div>
+
+        {/* Bottom CTA */}
+        <div
+          data-aos="fade-up"
+          className="mt-6 flex flex-col items-center text-center "
+        >
+          <Link href="/coa" className="btn-primary">
+            Explore COA Library
+            <ArrowUpRight size={19} strokeWidth={1.7} aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
