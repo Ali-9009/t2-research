@@ -222,7 +222,7 @@ function TrackingPhone({
           ===================================== */}
 
           {phase === "idle" && (
-            <div className="flex min-h-[410px] flex-col items-center justify-center px-5 py-7 text-center">
+            <div className="flex min-h-90 flex-col items-center justify-center px-5 py-7 text-center">
               <div className="relative flex size-24 items-center justify-center rounded-full border border-primary/15 bg-linear-to-br from-white to-primary/15">
                 <span
                   aria-hidden="true"
@@ -514,7 +514,7 @@ export default function OrderTracker() {
     currentStep >= 0 ? (currentStep / (STEPS.length - 1)) * 100 : 0;
 
   return (
-    <main className="relative isolate min-h-screen overflow-hidden bg-white">
+    <main className="relative isolate overflow-hidden bg-white">
       {/* Background Glow */}
       <div
         aria-hidden="true"

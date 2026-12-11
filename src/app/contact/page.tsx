@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
+
 import {
   ArrowUpRight,
   Mail,
@@ -14,6 +15,9 @@ import {
   Headphones,
   CheckCircle2,
   Info,
+  UserRound,
+  Globe2,
+  ArrowRight,
 } from "lucide-react";
 
 import CustomSelect from "@/components/CustomSelect";
@@ -32,9 +36,14 @@ const subjects = [
 ];
 
 const inputClass =
-  "h-12 w-full rounded-xl border border-border bg-white px-4 font-sans text-sm text-secondary outline-none transition-all duration-300 placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/10";
+  "h-13 w-full rounded-xl border border-border bg-surface/60 px-4 font-sans text-sm text-secondary outline-none transition-colors duration-300 placeholder:text-muted/70 focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/10";
 
-const labelClass = "mb-2 block font-sans text-sm font-medium text-secondary";
+const labelClass =
+  "mb-2.5 block font-sans text-sm font-semibold text-secondary";
+
+/* ==========================================
+   CONTACT METHOD
+========================================== */
 
 function ContactMethod({
   icon: Icon,
@@ -49,10 +58,13 @@ function ContactMethod({
   href?: string;
   external?: boolean;
 }) {
+  const className =
+    "group relative flex min-w-0 items-center gap-4 rounded-2xl border border-white/80 bg-white/55 p-4 backdrop-blur-sm transition-all duration-300 hover:border-primary/30 hover:bg-white/90 sm:p-5";
+
   const content = (
     <>
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-primary/10 bg-white/80 text-primary transition-colors duration-300 group-hover:bg-accent">
-        <Icon size={23} strokeWidth={1.6} />
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-primary/10 bg-linear-to-br from-white to-primary/10 text-primary-dark transition-transform duration-500 motion-safe:group-hover:-rotate-6">
+        <Icon size={23} strokeWidth={1.6} aria-hidden="true" />
       </span>
 
       <div className="min-w-0 flex-1">
@@ -60,34 +72,34 @@ function ContactMethod({
           {title}
         </h3>
 
-        <p className="mt-1 font-sans text-xs leading-relaxed text-muted wrap-break-word sm:text-sm">
+        <p className="mt-1 font-sans text-sm leading-relaxed text-muted wrap-break-word">
           {description}
         </p>
       </div>
 
       {href && (
-        <ArrowUpRight
-          size={18}
-          strokeWidth={1.7}
-          className="shrink-0 text-primary transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-        />
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-full text-primary-dark transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+          <ArrowUpRight
+            size={19}
+            strokeWidth={1.7}
+            aria-hidden="true"
+            className="transition-transform duration-300 motion-safe:group-hover:rotate-12"
+          />
+        </span>
       )}
     </>
   );
-
-  const className =
-    "group flex min-w-0 items-center gap-3 rounded-2xl border border-primary/10 bg-white/60 p-4 transition-all duration-300 hover:border-primary/25 hover:bg-white";
 
   if (!href) {
     return <div className={className}>{content}</div>;
   }
 
-  if (external) {
+  if (external || href.startsWith("mailto:")) {
     return (
       <a
         href={href}
-        target="_blank"
-        rel="noopener noreferrer"
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
         className={className}
       >
         {content}
@@ -101,6 +113,10 @@ function ContactMethod({
     </Link>
   );
 }
+
+/* ==========================================
+   CONTACT PAGE
+========================================== */
 
 export default function ContactPage() {
   const [form, setForm] = useState({
@@ -148,6 +164,7 @@ ${form.message}`;
     window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
     setHasError(false);
+
     setNotice("Your email draft is ready. Send it to complete your inquiry.");
   };
 
@@ -157,151 +174,119 @@ ${form.message}`;
     <main className="min-h-screen bg-white">
       <PageHero
         breadcrumb="Contact"
-        title="We're Here to"
-        highlight="Help."
-        description="Get in touch for product inquiries, orders, and support."
+        title="Let's"
+        highlight="Connect."
+        description="Your research questions, answered."
       />
 
-      <section className="px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-        <div className="mx-auto grid max-w-7xl items-stretch gap-5 lg:grid-cols-[0.85fr_1.15fr] lg:gap-8">
-          {/* Contact Information */}
-          <aside className="relative isolate order-2 min-w-0 overflow-hidden rounded-3xl border border-primary/15 bg-linear-to-br from-accent-light via-accent-light to-accent p-5 sm:p-8 lg:order-1 lg:p-9">
-            {/* Background Grid */}
-            <div
-              aria-hidden="true"
-              className="hero-background-grid pointer-events-none absolute inset-0 -z-10"
-            />
+      {/* ==========================================
+          MAIN CONTACT SECTION
+      ========================================== */}
 
-            {/* Ambient Glow */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-20 -bottom-20 -z-10 size-80 rounded-full bg-primary/10 blur-[90px]"
-            />
+      <section
+        aria-labelledby="contact-form-heading"
+        className="px-4 py-8 sm:px-6 md:py-12 lg:px-8 lg:py-16"
+      >
+        <div className="mx-auto grid max-w-7xl items-stretch gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
+          {/* ==========================================
+              LEFT — CONTACT FORM
+          ========================================== */}
 
-            <h2 className="font-heading text-[clamp(1.8rem,3vw,2.5rem)] font-bold leading-tight tracking-[-0.04em] text-secondary">
-              Let's Start a <span className="text-primary">Conversation.</span>
-            </h2>
-
-            <p className="mt-3 max-w-sm font-sans text-sm leading-[1.8] text-muted sm:text-base">
-              Whether you have a question about our compounds or need help with
-              an order, we're here to assist.
-            </p>
-
-            {/* Contact Methods */}
-            <div className="mt-7 space-y-3">
-              <ContactMethod
-                icon={Mail}
-                title="Email Our Team"
-                description={contactEmail || "Email details coming soon."}
-                href={contactEmail ? `mailto:${contactEmail}` : undefined}
-              />
-
-              <ContactMethod
-                icon={Headphones}
-                title="Order Support"
-                description="Assistance with your orders and delivery."
-                href="/track-order"
-              />
-
-              <ContactMethod
-                icon={FileCheck2}
-                title="Laboratory Documentation"
-                description="Explore available batch certificates."
-                href="/coa"
-              />
-
-              {whatsapp && (
-                <ContactMethod
-                  icon={MessageCircle}
-                  title="WhatsApp Support"
-                  description="Connect with our support team."
-                  href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`}
-                  external
-                />
-              )}
-            </div>
-
-            {/* Location */}
-            <div className="mt-7 flex items-center gap-3 border-t border-primary/15 pt-6">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-primary">
-                <MapPin size={22} strokeWidth={1.7} />
-              </span>
-
-              <div>
-                <h3 className="font-heading text-sm font-semibold text-secondary">
-                  {contactLocation ? "Our Location" : "Shipping Coverage"}
-                </h3>
-
-                <p className="mt-1 text-sm text-muted">
-                  {contactLocation || "United States"}
-                </p>
-              </div>
-            </div>
-          </aside>
-
-          {/* Contact Form */}
           <section
-            aria-labelledby="contact-form-heading"
-            className="order-1 min-w-0 rounded-3xl border border-border bg-white p-5 sm:p-8 lg:order-2 lg:p-10"
+            data-aos="fade-up"
+            className="min-w-0 rounded-3xl border border-border bg-white p-5 sm:p-8 lg:p-10"
           >
-            {/* Form Header */}
-            <header className="mb-7">
-              <h2
-                id="contact-form-heading"
-                className="font-heading text-2xl font-bold tracking-tight text-secondary sm:text-3xl"
-              >
-                Send Us a Message.
-              </h2>
+            <header className="mb-7 border-b border-border pb-6">
+              <div className="flex items-center gap-4">
+                <span className="flex size-13 shrink-0 items-center justify-center rounded-2xl border border-primary/15 bg-linear-to-br from-primary/15 to-primary/5 text-primary-dark">
+                  <MessageCircle
+                    size={26}
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                  />
+                </span>
 
-              <p className="mt-2 font-sans text-sm leading-relaxed text-muted">
-                Share your inquiry and let us know how we can assist.
-              </p>
+                <div>
+                  <h2
+                    id="contact-form-heading"
+                    className="font-heading text-2xl font-semibold tracking-tight text-secondary sm:text-3xl"
+                  >
+                    Send a Message.
+                  </h2>
+
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                    Tell us how we can help.
+                  </p>
+                </div>
+              </div>
             </header>
 
-            <form onSubmit={submit} className="space-y-5">
+            <form onSubmit={submit} className="space-y-6">
               {/* Name & Email */}
+
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="contact-name" className={labelClass}>
-                    Full Name <span className="text-primary">*</span>
+                    Full Name
+                    <span className="ml-1 text-primary">*</span>
                   </label>
 
-                  <input
-                    id="contact-name"
-                    name="name"
-                    type="text"
-                    required
-                    autoComplete="name"
-                    value={form.name}
-                    onChange={update}
-                    placeholder="Enter your name"
-                    className={inputClass}
-                  />
+                  <div className="relative">
+                    <UserRound
+                      size={18}
+                      strokeWidth={1.7}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted"
+                    />
+
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      required
+                      autoComplete="name"
+                      value={form.name}
+                      onChange={update}
+                      placeholder="Your full name"
+                      className={`${inputClass} pl-11`}
+                    />
+                  </div>
                 </div>
 
                 <div>
                   <label htmlFor="contact-email" className={labelClass}>
-                    Email Address <span className="text-primary">*</span>
+                    Email Address
+                    <span className="ml-1 text-primary">*</span>
                   </label>
 
-                  <input
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    value={form.email}
-                    onChange={update}
-                    placeholder="Enter your email"
-                    className={inputClass}
-                  />
+                  <div className="relative">
+                    <Mail
+                      size={18}
+                      strokeWidth={1.7}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted"
+                    />
+
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      required
+                      autoComplete="email"
+                      value={form.email}
+                      onChange={update}
+                      placeholder="Your email address"
+                      className={`${inputClass} pl-11`}
+                    />
+                  </div>
                 </div>
               </div>
 
               {/* Subject */}
+
               <div>
                 <label htmlFor="contact-subject" className={labelClass}>
-                  What Can We Help With?
+                  Inquiry Topic
                 </label>
 
                 <CustomSelect
@@ -321,14 +306,16 @@ ${form.message}`;
                     value: subject,
                     label: subject,
                   }))}
-                  triggerClassName="h-12! rounded-xl! font-medium! text-secondary!"
+                  triggerClassName="h-13! rounded-xl! border-border! bg-surface/60! font-medium! text-secondary!"
                 />
               </div>
 
               {/* Message */}
+
               <div>
                 <label htmlFor="contact-message" className={labelClass}>
-                  Your Message <span className="text-primary">*</span>
+                  Your Message
+                  <span className="ml-1 text-primary">*</span>
                 </label>
 
                 <textarea
@@ -339,99 +326,271 @@ ${form.message}`;
                   rows={6}
                   value={form.message}
                   onChange={update}
-                  placeholder="Tell us more about your inquiry..."
-                  className="min-h-[150px] w-full resize-y rounded-xl border border-border bg-white px-4 py-3.5 font-sans text-sm leading-relaxed text-secondary outline-none transition-all duration-300 placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/10"
+                  placeholder="How can our team assist you?"
+                  className="min-h-[165px] w-full resize-y rounded-xl border border-border bg-surface/60 px-4 py-4 font-sans text-sm leading-relaxed text-secondary outline-none transition-colors duration-300 placeholder:text-muted/70 focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/10"
                 />
               </div>
 
               {/* Submit */}
-              <div>
-                <button type="submit" className="btn-primary group w-full">
-                  Prepare Message
-                  <Send
-                    size={17}
-                    strokeWidth={1.7}
-                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </button>
+
+              <div className="border-t border-border pt-6">
+                <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="max-w-[240px] text-xs leading-relaxed text-muted">
+                    Your inquiry will open in your email application for
+                    submission.
+                  </p>
+
+                  <button
+                    type="submit"
+                    className="btn-primary group w-full shrink-0 sm:w-auto"
+                  >
+                    Prepare Message
+                    <Send
+                      size={18}
+                      strokeWidth={1.7}
+                      aria-hidden="true"
+                      className="transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+                    />
+                  </button>
+                </div>
 
                 {notice && (
                   <div
                     role="status"
-                    className={`mt-4 flex items-start gap-2 rounded-xl border p-3 text-xs leading-relaxed ${hasError ? "border-red-200 bg-red-50 text-red-700" : "border-primary/15 bg-accent-light text-primary-dark"}`}
+                    className={`mt-4 flex items-start gap-2 rounded-xl border p-3.5 text-sm leading-relaxed ${
+                      hasError
+                        ? "border-red-200 bg-red-50 text-red-700"
+                        : "border-primary/15 bg-accent-light text-primary-dark"
+                    }`}
                   >
                     {hasError ? (
-                      <Info size={17} className="shrink-0" />
+                      <Info size={18} aria-hidden="true" className="shrink-0" />
                     ) : (
-                      <CheckCircle2 size={17} className="shrink-0" />
+                      <CheckCircle2
+                        size={18}
+                        aria-hidden="true"
+                        className="shrink-0"
+                      />
                     )}
 
                     {notice}
                   </div>
                 )}
-
-                <p className="mt-3 text-center font-sans text-xs text-muted">
-                  Opens your email application to complete your inquiry.
-                </p>
               </div>
             </form>
           </section>
-        </div>
 
-        {/* Location Map */}
-        <section
-          aria-labelledby="location-heading"
-          className="mx-auto mt-8 max-w-7xl overflow-hidden rounded-3xl border border-border bg-white"
-        >
-          {/* Map Header */}
-          <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border p-4 sm:p-6">
-            <div className="flex items-center gap-3">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
-                <MapPin size={24} strokeWidth={1.7} />
-              </span>
+          {/* ==========================================
+              RIGHT — PREMIUM SUPPORT PANEL
+          ========================================== */}
 
-              <div>
-                <h2
-                  id="location-heading"
-                  className="font-heading text-lg font-semibold tracking-tight text-secondary sm:text-xl"
-                >
-                  {contactLocation ? "Our Location" : "Regional Map"}
-                </h2>
+          <aside
+            data-aos="fade-up"
+            data-aos-delay="100"
+            aria-labelledby="contact-support-heading"
+            className="relative isolate flex min-w-0 flex-col overflow-hidden rounded-3xl border border-primary/15 bg-linear-to-br from-primary/20 via-accent-light to-primary/30 p-5 sm:p-8 lg:p-9"
+          >
+            {/* Refracted Glass Pattern */}
 
-                <p className="mt-1 text-xs text-muted sm:text-sm">
-                  {contactLocation ||
-                    "Los Angeles, California — illustrative location"}
-                </p>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 bg-[repeating-linear-gradient(90deg,rgba(13,195,234,0.12)_0px,rgba(13,195,234,0.03)_6px,transparent_18px,rgba(255,255,255,0.45)_30px,rgba(255,255,255,0.15)_40px)] mask-[linear-gradient(to_bottom_right,transparent_10%,black_100%)]"
+            />
+
+            {/* Ambient Gradient */}
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.75),transparent_65%)]"
+            />
+
+            {/* Decorative Support Icon */}
+
+            <Headphones
+              size={190}
+              strokeWidth={0.65}
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-8 -right-9 -z-10 rotate-12 text-primary/15"
+            />
+
+            <header>
+              <h2
+                id="contact-support-heading"
+                className="font-heading text-[clamp(1.8rem,3vw,2.5rem)] font-semibold leading-tight tracking-[-0.035em] text-secondary"
+              >
+                Here to
+                <span className="block text-primary-dark">Support You.</span>
+              </h2>
+
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-secondary/70 sm:text-base">
+                Connect with our team or find the information you need.
+              </p>
+            </header>
+
+            {/* Support Channels */}
+
+            <div className="mt-7 space-y-3">
+              <ContactMethod
+                icon={Mail}
+                title="Email Support"
+                description={contactEmail || "Email details coming soon."}
+                href={contactEmail ? `mailto:${contactEmail}` : undefined}
+              />
+
+              <ContactMethod
+                icon={Headphones}
+                title="Order Assistance"
+                description="Track your orders and shipments."
+                href="/track-order"
+              />
+
+              <ContactMethod
+                icon={FileCheck2}
+                title="Lab Documentation"
+                description="Explore our COA library."
+                href="/coa"
+              />
+
+              {whatsapp && (
+                <ContactMethod
+                  icon={MessageCircle}
+                  title="WhatsApp Support"
+                  description="Connect with our support team."
+                  href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`}
+                  external
+                />
+              )}
+            </div>
+
+            {/* Bottom Support Information */}
+
+            <div className="mt-auto pt-7">
+              <div className="flex items-center gap-3 border-t border-primary/15 pt-6">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/80 bg-white/60 text-primary-dark">
+                  <Globe2 size={23} strokeWidth={1.6} aria-hidden="true" />
+                </span>
+
+                <div className="min-w-0">
+                  <h3 className="font-heading text-sm font-semibold text-secondary">
+                    {contactLocation ? "Our Location" : "Shipping Coverage"}
+                  </h3>
+
+                  <p className="mt-1 text-sm text-muted wrap-break-word">
+                    {contactLocation || "United States"}
+                  </p>
+                </div>
               </div>
             </div>
+          </aside>
+        </div>
+
+        {/* ==========================================
+            LOCATION & MAP
+        ========================================== */}
+
+        <section
+          data-aos="fade-up"
+          aria-labelledby="location-heading"
+          className="mx-auto mt-6 grid max-w-7xl overflow-hidden rounded-3xl border border-border bg-surface/40 sm:mt-8 lg:grid-cols-[0.36fr_0.64fr]"
+        >
+          {/* Location Content */}
+
+          <div className="relative isolate flex flex-col justify-center overflow-hidden p-6 sm:p-9 lg:p-10">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-br from-primary/10 via-transparent to-primary/5"
+            />
+
+            <MapPin
+              size={180}
+              strokeWidth={0.6}
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-8 -bottom-12 -z-10 -rotate-12 text-primary/10"
+            />
+
+            <span className="mb-5 flex size-13 items-center justify-center rounded-2xl border border-primary/15 bg-white text-primary-dark">
+              <MapPin size={26} strokeWidth={1.6} aria-hidden="true" />
+            </span>
+
+            <h2
+              id="location-heading"
+              className="font-heading text-2xl font-semibold tracking-tight text-secondary sm:text-3xl"
+            >
+              {contactLocation ? "Find Us." : "Regional Map."}
+            </h2>
+
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted sm:text-base">
+              {contactLocation ||
+                "Los Angeles, California — illustrative location"}
+            </p>
 
             <a
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapLocation)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full border border-primary/15 bg-accent-light px-4 py-2.5 text-xs font-semibold text-primary transition-colors hover:bg-accent sm:text-sm"
+              className="group mt-6 inline-flex w-fit items-center gap-2 font-sans text-sm font-semibold text-primary-dark transition-colors hover:text-secondary"
             >
-              Open in Maps
+              Open in Google Maps
               <ArrowUpRight
-                size={16}
+                size={19}
                 strokeWidth={1.7}
-                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+                className="transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
               />
             </a>
-          </header>
+          </div>
 
           {/* Google Map */}
-          <div className="relative h-[280px] w-full overflow-hidden bg-accent-light sm:h-[350px] lg:h-[400px]">
+
+          <div className="relative h-[280px] overflow-hidden bg-accent-light sm:h-[320px] lg:h-full lg:min-h-[330px]">
             <iframe
               title={`Location map for ${mapLocation}`}
               src={`https://maps.google.com/maps?q=${encodeURIComponent(mapLocation)}&t=&z=11&ie=UTF8&iwloc=&output=embed`}
-              className="block size-full border-0"
+              className="absolute inset-0 block size-full border-0"
               loading="lazy"
               allowFullScreen
               referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
         </section>
+
+        {/* ==========================================
+            BOTTOM QUICK SUPPORT
+        ========================================== */}
+
+        <div
+          data-aos="fade-up"
+          className="mx-auto mt-6 flex max-w-7xl flex-col items-center justify-between gap-4 rounded-2xl border border-primary/10 bg-linear-to-r from-primary/5 to-primary/15 px-5 py-5 text-center sm:flex-row sm:px-7 sm:text-left"
+        >
+          <div className="flex flex-col items-center gap-3 sm:flex-row">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-primary-dark">
+              <MessageCircle size={23} strokeWidth={1.6} aria-hidden="true" />
+            </span>
+
+            <div>
+              <h3 className="font-heading text-base font-semibold text-secondary">
+                Looking for a Quick Answer?
+              </h3>
+
+              <p className="mt-1 text-sm text-muted">
+                Browse our frequently asked questions.
+              </p>
+            </div>
+          </div>
+
+          <Link
+            href="/faqs"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-primary/20 bg-white/80 px-5 py-3 text-sm font-semibold text-primary-dark transition-colors duration-300 hover:border-primary hover:bg-primary hover:text-white"
+          >
+            Explore FAQs
+            <ArrowRight
+              size={18}
+              strokeWidth={1.7}
+              aria-hidden="true"
+              className="transition-transform duration-300 motion-safe:group-hover:translate-x-1"
+            />
+          </Link>
+        </div>
       </section>
     </main>
   );

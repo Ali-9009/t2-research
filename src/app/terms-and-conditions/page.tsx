@@ -3,117 +3,55 @@ import LegalPage from "@/components/LegalPage";
 export const metadata = {
   title: "Terms & Conditions",
   description:
-    "Explore the terms governing research compounds, purchases, customer responsibilities, and website services at T2 Research Labs.",
+    "Understand the terms governing purchases, research use, and customer responsibilities at T² Research Labs.",
 };
 
 const sections = [
   {
-    title: "Overview",
+    title: "Research Use & Eligibility",
     paragraphs: [
-      "Welcome to T2 Research Labs. These Terms & Conditions outline the rules governing access to our website, purchases of research compounds, and use of our services.",
-      "By browsing our website or completing a purchase, you agree to the terms outlined below. Please review them carefully before placing an order.",
-    ],
-  },
-  {
-    title: "Intended Research Use",
-    paragraphs: [
-      "All compounds supplied by T2 Research Labs are intended exclusively for scientific, analytical, and laboratory research applications.",
-      "Our products are not intended for human or animal consumption, clinical use, medical treatment, diagnostic procedures, or therapeutic applications.",
-      "Customers are responsible for appropriate product handling, storage, and use within qualified research environments.",
-    ],
-  },
-  {
-    title: "Eligibility & Responsibilities",
-    paragraphs: [
-      "By purchasing from T2 Research Labs, you confirm that you are at least 21 years of age and are acquiring products exclusively for legitimate scientific research.",
+      "By accessing the T² Research Labs website or placing an order, you agree to these Terms & Conditions.",
+      "All products are supplied exclusively for scientific, analytical, and laboratory research. Our compounds are not intended for human or animal consumption, clinical applications, or therapeutic use.",
+      "By purchasing from our website, you confirm that you are at least 21 years of age and acquiring products for legitimate research purposes.",
     ],
     items: [
-      "Provide accurate account, billing, and shipping information.",
-      "Follow established laboratory safety and handling protocols.",
-      "Comply with all applicable laws and regulations.",
-      "Refrain from personal, clinical, or unauthorized product use.",
+      "Follow appropriate laboratory safety and handling procedures.",
+      "Comply with applicable laws and regulations.",
+      "Maintain appropriate product storage conditions.",
+      "Refrain from personal or unauthorized product use.",
     ],
   },
   {
-    title: "Product Information & Certificates",
+    title: "Products, Orders & Payments",
     paragraphs: [
-      "T2 Research Labs strives to maintain accurate product descriptions, specifications, imagery, and available analytical documentation.",
-      "Certificates of Analysis and supporting laboratory reports may differ between products and batches. Customers should consult the relevant documentation before conducting research.",
-      "Information provided on our website is for research-related purposes and does not constitute medical, pharmaceutical, or therapeutic advice.",
+      "We strive to provide accurate product descriptions, specifications, pricing, and available laboratory documentation. Analytical results and Certificates of Analysis may vary between products and batches.",
+      "All orders are subject to product availability and acceptance. We reserve the right to decline or cancel orders involving pricing errors, inventory limitations, suspected fraud, or violations of these terms, subject to applicable law.",
+      "All prices are displayed in United States Dollars (USD) unless otherwise specified. Applicable shipping charges, taxes, and discounts are presented during checkout.",
     ],
   },
   {
-    title: "Order Placement & Acceptance",
+    title: "Shipping, Refunds & Replacements",
     paragraphs: [
-      "All purchases are subject to product availability and acceptance by T2 Research Labs. An order confirmation does not guarantee final acceptance or fulfillment.",
-      "We reserve the right to decline or cancel orders involving pricing errors, suspected unauthorized activity, inventory limitations, or violations of these terms, subject to applicable law.",
+      "Orders are processed and dispatched in accordance with our Shipping Policy. Delivery estimates are approximate and may be affected by circumstances beyond our reasonable control.",
+      "Customers are responsible for providing accurate and complete shipping information when placing an order.",
+      "Returns, refunds, and replacement requests are handled according to our Refund & Reship Policy and applicable law. Please notify our support team promptly regarding damaged, missing, or incorrect shipments.",
     ],
   },
   {
-    title: "Pricing & Payment",
+    title: "Website Use, Privacy & Ownership",
     paragraphs: [
-      "Unless otherwise specified, all prices are displayed in United States Dollars (USD).",
-      "Applicable taxes, shipping fees, and discounts are presented during checkout. Customers should verify their order total before completing payment.",
-      "Pricing, promotional offers, and quantity discounts may be updated without prior notice for future purchases.",
+      "Customers are responsible for maintaining the security of their account credentials and reporting suspected unauthorized access.",
+      "Our website branding, logos, imagery, graphics, and written materials are owned by or licensed to T² Research Labs. Unauthorized reproduction, distribution, or commercial use is prohibited unless permitted by the relevant rights holder or applicable law.",
+      "Personal information collected through our website is managed in accordance with our Privacy Policy.",
     ],
   },
   {
-    title: "Shipping & Fulfillment",
+    title: "Liability, Policy Updates & Support",
     paragraphs: [
-      "Orders are prepared and dispatched in accordance with our Shipping Policy. Delivery estimates are approximate and cannot be guaranteed.",
-      "Customers are responsible for providing complete and accurate delivery information.",
-      "Shipping delays may arise from carrier operations, weather conditions, public holidays, or circumstances beyond our reasonable control.",
-    ],
-  },
-  {
-    title: "Refunds, Returns & Replacements",
-    paragraphs: [
-      "Refunds, cancellations, and replacement requests are governed by our published Refund & Reship Policy and applicable consumer protection requirements.",
-      "Due to the specialized nature of research compounds, return restrictions may apply to preserve product integrity, storage standards, and laboratory safety.",
-      "Please contact our support team promptly if your shipment arrives damaged, incorrect, or incomplete.",
-    ],
-  },
-  {
-    title: "Account Protection",
-    paragraphs: [
-      "Customers are responsible for safeguarding their login credentials and maintaining the confidentiality of their account information.",
-      "Any suspected unauthorized access or unusual account activity should be reported to our support team promptly.",
-    ],
-  },
-  {
-    title: "Intellectual Property Rights",
-    paragraphs: [
-      "The T2 Research Labs website, including its branding, logos, product imagery, graphics, and written content, contains materials owned by or licensed to T2 Research Labs and protected by applicable intellectual property laws.",
-      "Unauthorized copying, reproduction, modification, distribution, or commercial exploitation of protected materials is prohibited unless permitted by the relevant rights holder or applicable law.",
-    ],
-  },
-  {
-    title: "Limitation of Liability",
-    paragraphs: [
-      "To the extent permitted by applicable law, T2 Research Labs is not liable for losses arising from improper handling, incorrect storage, unauthorized applications, or misuse of research compounds.",
-      "Experimental outcomes depend on research methodology, laboratory conditions, and individual procedures. We do not guarantee specific scientific or experimental results.",
-      "Nothing in these terms restricts or excludes liability where such restrictions or exclusions are prohibited by law.",
-    ],
-  },
-  {
-    title: "Privacy & Data Protection",
-    paragraphs: [
-      "Personal information submitted through our website is handled in accordance with our Privacy Policy.",
-      "Please refer to our Privacy Policy for details regarding information collection, processing, retention, and available privacy choices.",
-    ],
-  },
-  {
-    title: "Updates to These Terms",
-    paragraphs: [
-      "T2 Research Labs reserves the right to revise these Terms & Conditions to reflect changes in business practices, website functionality, or applicable legal requirements.",
-      "Revised terms will be published on this page with an updated effective date and will apply in accordance with applicable law.",
-    ],
-  },
-  {
-    title: "Contact & Assistance",
-    paragraphs: [
-      "For questions regarding these Terms & Conditions, please reach out to the T2 Research Labs support team through our Contact page.",
-      "Our team can assist with product inquiries, order-related concerns, and requests for clarification regarding our policies.",
+      "T² Research Labs does not guarantee specific experimental outcomes. Research results depend on laboratory conditions, methodology, and handling procedures.",
+      "To the extent permitted by applicable law, we are not responsible for losses resulting from improper storage, unauthorized applications, or misuse of research compounds. Nothing in these terms excludes liability where prohibited by law.",
+      "These Terms & Conditions may be revised periodically to reflect changes in our operations or applicable legal requirements. Updated terms will be published on this page.",
+      "For questions regarding these terms, please contact the T² Research Labs support team through our Contact page.",
     ],
   },
 ];
@@ -123,7 +61,7 @@ export default function TermsPage() {
     <LegalPage
       title="Terms & Conditions"
       sections={sections}
-      lastUpdated="December 7, 2026"
+      lastUpdated="December 9, 2026"
     />
   );
 }

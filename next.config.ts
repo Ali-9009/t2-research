@@ -29,21 +29,21 @@ const config: NextConfig = {
         destination: "/",
         permanent: false,
       },
-      {
-        source: "/coa",
-        destination: "/",
-        permanent: false,
-      },
-      {
-        source: "/shop",
-        destination: "/",
-        permanent: false,
-      },
-      {
-        source: "/contact",
-        destination: "/",
-        permanent: false,
-      },
+      // {
+      //   source: "/coa",
+      //   destination: "/",
+      //   permanent: false,
+      // },
+      // {
+      //   source: "/shop",
+      //   destination: "/",
+      //   permanent: false,
+      // },
+      // {
+      //   source: "/contact",
+      //   destination: "/",
+      //   permanent: false,
+      // },
       {
         source: "/partner-program",
         destination: "/",
@@ -54,16 +54,16 @@ const config: NextConfig = {
         destination: "/",
         permanent: false,
       },
-      {
-        source: "/faqs",
-        destination: "/",
-        permanent: false,
-      },
-      {
-        source: "/track-order",
-        destination: "/",
-        permanent: false,
-      },
+      // {
+      //   source: "/faqs",
+      //   destination: "/",
+      //   permanent: false,
+      // },
+      // {
+      //   source: "/track-order",
+      //   destination: "/",
+      //   permanent: false,
+      // },
     ];
   },
 };

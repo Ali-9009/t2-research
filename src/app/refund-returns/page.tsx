@@ -3,48 +3,55 @@ import LegalPage from "@/components/LegalPage";
 export const metadata = {
   title: "Refund & Reship Policy",
   description:
-    "Learn about T2 Research Labs replacement policies for damaged shipments, missing packages, and incorrect orders.",
+    "Understand T² Research Labs policies regarding refunds, product replacements, and shipment issues.",
 };
 
 const sections = [
   {
-    title: "Policy Overview",
+    title: "Final Sale Policy",
     paragraphs: [
-      "At T2 Research Labs, we are committed to product quality, secure delivery, and dependable customer support.",
-      "Given the specialized nature of research compounds, all sales are final, subject to the replacement conditions outlined below and applicable law.",
+      "At T² Research Labs, maintaining the integrity of our research compounds is a priority. Due to the specialized nature of our products, all purchases are considered final.",
+      "We do not accept returns or issue refunds except where required by applicable law. Eligible order issues may be resolved through our replacement policy.",
     ],
   },
   {
-    title: "Returns & Refunds",
+    title: "Damaged Products",
     paragraphs: [
-      "To maintain product integrity and quality standards, T2 Research Labs does not accept product returns. All purchases are considered final, except where applicable law requires otherwise.",
-    ],
-  },
-  {
-    title: "Damaged Shipments",
-    paragraphs: [
-      "If your products arrive damaged, please notify our support team within 48 hours of delivery.",
-      "Once the damage has been verified, affected products will be replaced at no additional cost.",
-      "To assist with your claim, please provide:",
+      "If your order arrives with damaged packaging or compromised products, notify our support team within 48 hours of delivery.",
+      "Verified damaged products will be replaced at no additional cost. Please provide the following information when submitting your claim:",
     ],
     items: [
       "Your original order number.",
-      "Clear photographs of the damaged packaging and products.",
+      "Clear photographs of the damaged products.",
+      "Photographs of the original shipping packaging.",
     ],
   },
   {
-    title: "Lost or Missing Shipments",
+    title: "Lost & Missing Packages",
     paragraphs: [
-      "If your shipment is lost during transit, our team will work with the shipping carrier to investigate.",
-      "Once the carrier confirms the loss, T2 Research Labs will arrange a replacement shipment.",
-      "Packages confirmed as delivered by the carrier are not eligible for automatic replacement.",
+      "If your package is lost during transit, we will coordinate with the shipping carrier to investigate the issue.",
+      "A replacement shipment will be arranged once the carrier confirms that the package has been lost.",
+      "Orders marked as successfully delivered are not automatically eligible for replacement.",
     ],
   },
   {
-    title: "Incorrect Items",
+    title: "Incorrect Order Items",
     paragraphs: [
-      "If you receive an incorrect product, contact our team within 48 hours of delivery.",
-      "After reviewing your order details, we will arrange shipment of the correct product at no additional cost.",
+      "If you receive a product that does not match your original order, please contact us within 48 hours of delivery.",
+      "Once the discrepancy has been verified, we will arrange delivery of the correct product without additional charges.",
+    ],
+    items: [
+      "Provide your order confirmation number.",
+      "Identify the incorrect or missing product.",
+      "Include photographs of the items received, where applicable.",
+    ],
+  },
+  {
+    title: "Replacement Requests & Support",
+    paragraphs: [
+      "All replacement requests are reviewed based on the information provided and the circumstances surrounding the order.",
+      "To initiate a claim, contact the T² Research Labs support team through our Contact page with your order details and relevant supporting evidence.",
+      "Nothing in this policy limits any consumer rights provided under applicable law.",
     ],
   },
 ];
@@ -54,7 +61,7 @@ export default function RefundPolicyPage() {
     <LegalPage
       title="Refund & Reship Policy"
       sections={sections}
-      lastUpdated="December 7, 2026"
+      lastUpdated="December 9, 2026"
     />
   );
 }

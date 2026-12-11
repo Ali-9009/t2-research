@@ -959,44 +959,34 @@ export default function AccountClient({
   const active = nav.find((n) => n.slug === section) || nav[0];
   return (
     <main className="min-h-screen bg-white">
-      <header className="relative isolate overflow-hidden border-b border-primary/10 bg-linear-to-br from-white via-white to-accent-light px-5 pt-[calc(var(--header-offset,88px)+24px)] pb-9 sm:px-8 lg:pb-12">
-        {/* Top Left Glow */}
+      <header className="relative isolate overflow-hidden border-b border-primary/10 bg-linear-to-r from-primary/10 via-primary/5 to-primary/20">
+        {/* Refracted Glass Background */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_10%_0%,var(--color-primary)_0%,transparent_50%)] opacity-25"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[repeating-linear-gradient(90deg,rgba(13,195,234,0.12)_0px,rgba(13,195,234,0.05)_5px,transparent_15px,rgba(255,255,255,0.35)_30px,rgba(255,255,255,0.15)_38px)] mask-[linear-gradient(to_right,transparent_15%,black_100%)]"
         />
 
-        {/* Bottom Center Glow */}
+        {/* Gradient Overlay */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_50%_100%,var(--color-primary-light)_0%,transparent_40%)] opacity-15"
+          className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-white/30 via-transparent to-primary/5"
         />
 
-        {/* Top Right Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_90%_10%,var(--color-primary)_0%,transparent_50%)] opacity-25"
-        />
-
-        {/* Background Grid */}
-        <div
-          aria-hidden="true"
-          className="hero-background-grid pointer-events-none absolute inset-0 -z-10"
-        />
-        <div className="relative mx-auto max-w-7xl text-center">
-          <h1 className="font-heading text-[clamp(2rem,4.5vw,3.25rem)] leading-tight font-semibold tracking-[-0.045em] text-secondary">
+        {/* Header Content */}
+        <div className="relative mx-auto max-w-7xl px-4 pt-6 pb-8 text-left sm:px-6 sm:pt-8 sm:pb-10 lg:px-8 lg:pb-12">
+          <h1 className="font-heading text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-tight tracking-[-0.045em] text-secondary">
             {user && section !== "dashboard" ? (
               active.label
             ) : (
               <>
-                My <span className="text-primary">Account.</span>
+                Your <span className="text-primary">Account.</span>
               </>
             )}
           </h1>
 
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+          <p className="mt-3 max-w-lg font-sans text-sm leading-relaxed text-muted sm:text-base">
             {user
-              ? "Your orders, profile, and documents in one place."
+              ? "Manage your orders, profile, and research documents."
               : "Sign in or create your research account."}
           </p>
         </div>

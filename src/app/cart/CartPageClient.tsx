@@ -60,7 +60,7 @@ export default function CartPageClient() {
   }, 0);
 
   return (
-    <main className="min-h-screen bg-white pt-[calc(var(--header-offset,88px)+24px)] pb-12 lg:pb-16">
+    <main className="min-h-screen bg-white pt-6 sm:pt-8 pb-12 lg:pb-16">
       {/* Page Header */}
       <section className="px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">

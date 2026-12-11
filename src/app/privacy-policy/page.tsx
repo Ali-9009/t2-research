@@ -3,94 +3,57 @@ import LegalPage from "@/components/LegalPage";
 export const metadata = {
   title: "Privacy Policy",
   description:
-    "Discover how T2 Research Labs collects, manages, and protects your personal information and respects your privacy choices.",
+    "Learn how T² Research Labs collects, uses, and protects your personal information.",
 };
 
 const sections = [
   {
-    title: "Privacy Overview",
+    title: "Information We Collect",
     paragraphs: [
-      "At T2 Research Labs, we value your privacy and are committed to protecting personal information shared through our website, customer support channels, and ordering process.",
-      "This Privacy Policy outlines how we collect, process, protect, and share your information, along with the choices available to you.",
+      "At T² Research Labs, we respect your privacy and recognize the importance of protecting your personal information. We collect information necessary to provide our services and maintain a reliable online experience.",
+      "When you browse our website, place an order, or contact our team, we may collect the following information:",
     ],
-  },
-  {
-    title: "Information Collection",
-    paragraphs: [
-      "We may collect personal information when you create an account, place an order, or communicate with our support team. This may include your name, email address, billing details, shipping information, and payment-related information.",
-      "Certain technical information may also be collected automatically, including your IP address, browser type, device details, referral sources, and website activity.",
+    items: [
+      "Name, email address, and contact details.",
+      "Billing and shipping information.",
+      "Order details and payment-related information.",
+      "Browser, device, IP address, and website activity.",
     ],
   },
   {
     title: "How We Use Your Information",
     paragraphs: [
-      "We use collected information to support our operations, improve your experience, and maintain the security and reliability of our services.",
+      "We use your information to deliver our services, manage customer relationships, and improve the functionality of our website.",
     ],
     items: [
-      "Process payments and fulfill product orders.",
-      "Provide order updates and customer assistance.",
-      "Respond to research-related documentation inquiries.",
-      "Prevent fraudulent activity and unauthorized access.",
-      "Improve website functionality and user experience.",
+      "Process orders, payments, and shipments.",
+      "Provide customer support and order notifications.",
+      "Respond to product and documentation inquiries.",
+      "Improve website performance and browsing experiences.",
+      "Maintain security and prevent fraudulent activity.",
     ],
   },
   {
-    title: "Cookies & Analytics",
+    title: "Cookies & Third-Party Services",
     paragraphs: [
-      "T2 Research Labs may use cookies and similar technologies to maintain website functionality, remember preferences, analyze visitor activity, and improve browsing experiences.",
-      "You can manage cookie preferences through your browser settings. Disabling certain cookies may affect the availability of some website features.",
+      "Our website may use cookies and similar technologies to remember your preferences, maintain essential functionality, and understand how visitors interact with our platform.",
+      "We may share necessary information with payment processors, shipping partners, hosting providers, and other service providers to support our operations. We do not sell your personal information.",
+      "You can manage or disable cookies through your browser settings, although certain website features may be affected.",
     ],
   },
   {
-    title: "Information Sharing",
+    title: "Data Protection & Retention",
     paragraphs: [
-      "We do not sell personal information. Your information may be shared with third-party service providers where reasonably necessary to support our business operations.",
-    ],
-    items: [
-      "Payment processing providers.",
-      "Shipping and fulfillment partners.",
-      "Website hosting and technical service providers.",
-      "Legal or regulatory authorities when disclosure is required.",
+      "We take reasonable technical and organizational precautions to safeguard your personal information against unauthorized access, disclosure, and misuse. However, no method of electronic transmission or storage is completely secure.",
+      "We retain personal information only for as long as necessary to provide our services, maintain business records, resolve disputes, and comply with applicable legal obligations.",
     ],
   },
   {
-    title: "Information Security",
+    title: "Your Rights & Contact Information",
     paragraphs: [
-      "We implement reasonable administrative, technical, and organizational measures designed to protect personal information against unauthorized access, disclosure, alteration, or misuse.",
-      "While we take reasonable precautions, no online platform or electronic storage system can guarantee absolute security.",
-    ],
-  },
-  {
-    title: "Data Retention",
-    paragraphs: [
-      "Personal information is retained only for as long as reasonably necessary to fulfill orders, maintain business records, provide customer support, comply with legal obligations, and resolve disputes.",
-    ],
-  },
-  {
-    title: "Your Privacy Rights",
-    paragraphs: [
-      "Depending on your jurisdiction and applicable laws, you may have certain rights regarding the personal information we maintain.",
-    ],
-    items: [
-      "Request access to your personal information.",
-      "Request corrections to inaccurate information.",
-      "Request deletion of eligible personal data.",
-      "Request restrictions on certain data processing activities.",
-      "Manage communication and privacy preferences.",
-    ],
-  },
-  {
-    title: "Privacy Policy Updates",
-    paragraphs: [
-      "T2 Research Labs may update this Privacy Policy periodically to reflect changes in our services, business practices, or applicable legal requirements.",
-      "Any revisions will be published on this page with an updated revision date.",
-    ],
-  },
-  {
-    title: "Contact & Privacy Requests",
-    paragraphs: [
-      "For questions about this Privacy Policy or requests concerning your personal information, please reach out to the T2 Research Labs support team through our Contact page.",
-      "Privacy-related requests will be reviewed in accordance with applicable legal requirements.",
+      "Depending on applicable privacy laws, you may have the right to access, correct, or request deletion of your personal information and manage your communication preferences.",
+      "This Privacy Policy may be updated periodically to reflect changes in our practices or legal requirements. The latest version will always be available on this page.",
+      "For privacy-related questions or requests regarding your personal information, please contact the T² Research Labs team through our Contact page.",
     ],
   },
 ];
@@ -100,7 +63,7 @@ export default function PrivacyPolicyPage() {
     <LegalPage
       title="Privacy Policy"
       sections={sections}
-      lastUpdated="December 7, 2026"
+      lastUpdated="December 9, 2026"
     />
   );
 }

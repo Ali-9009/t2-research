@@ -71,29 +71,29 @@ export default function HowItWork() {
               data-aos-delay={index * 70}
               className="h-full min-w-0 last:col-span-2 lg:last:col-span-1"
             >
-              <article className="journey-card group relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-[20px] border border-primary/15 p-4 sm:p-5">
+              <article className="journey-card group relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-[20px] border p-4 sm:p-5">
                 {/* Background Icon Overlay */}
                 <div
                   aria-hidden="true"
-                  className="journey-overlay pointer-events-none absolute -right-12 -bottom-14 -z-10"
+                  className="journey-overlay pointer-events-none absolute -right-8 -bottom-10 -z-10"
                 >
                   <lord-icon
                     src={step.icon}
-                    colors="primary:#0dc3ea,secondary:#0dc3ea"
+                    colors="primary:#009fbd,secondary:#0dc3ea"
                     style={{
-                      width: "210px",
-                      height: "210px",
+                      width: "170px",
+                      height: "170px",
                     }}
                   />
                 </div>
 
                 {/* Main Icon */}
-                <div className="journey-icon relative flex size-[72px] shrink-0 items-center justify-center rounded-2xl border border-white bg-white/80">
+                <div className="journey-icon relative flex size-[72px] shrink-0 items-center justify-center rounded-2xl border border-[#bcebf3] bg-white/90">
                   <lord-icon
                     src={step.icon}
                     trigger="loop"
                     delay="2000"
-                    colors="primary:#007f9c,secondary:#0dc3ea"
+                    colors="primary:#009fbd,secondary:#0dc3ea"
                     aria-hidden="true"
                     style={{
                       width: "58px",
@@ -122,17 +122,21 @@ export default function HowItWork() {
         .journey-card {
           background: linear-gradient(
             135deg,
-            var(--color-accent-light) 0%,
+            #f2fafc 0%,
             #ffffff 40%,
-            var(--color-accent) 75%,
-            color-mix(in srgb, var(--color-primary) 16%, white) 100%
+            #eaf9fc 75%,
+            #d9f4fa 100%
           );
+
+          border: 1px solid #9edeea;
 
           box-shadow:
             inset 0 1px 3px rgb(255 255 255 / 90%),
-            0 3px 12px rgb(0 0 0 / 2%);
+            0 4px 16px rgb(0 127 156 / 5%);
 
-          transition: border-color 0.5s ease;
+          transition:
+            border-color 0.5s ease,
+            box-shadow 0.5s ease;
         }
 
         /* Smooth background reveal */
@@ -146,19 +150,19 @@ export default function HowItWork() {
 
           background: linear-gradient(
             135deg,
-            white 0%,
-            var(--color-accent) 50%,
-            color-mix(in srgb, var(--color-primary) 25%, white) 100%
+            #ffffff 0%,
+            #e5f8fc 50%,
+            #c5edf5 100%
           );
 
           opacity: 0;
           transition: opacity 0.65s ease-in-out;
         }
 
-        /* Decorative icon */
+        /* Decorative background icon */
 
         .journey-overlay {
-          opacity: 0.09;
+          opacity: 0.12;
           transform: translate3d(0, 0, 0) rotate(-15deg);
 
           transition:
@@ -166,25 +170,34 @@ export default function HowItWork() {
             opacity 0.65s ease;
         }
 
+        @media (hover: hover) {
+          .journey-card:hover .journey-overlay {
+            opacity: 0.2;
+            transform: translate3d(-8px, -6px, 0) rotate(-5deg);
+          }
+        }
+
         /* Main icon surface */
 
         .journey-icon {
           box-shadow:
             inset 0 1px 3px rgb(255 255 255 / 90%),
-            0 4px 14px rgb(0 0 0 / 3%);
+            0 4px 14px rgb(0 127 156 / 6%);
 
-          transition: transform 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+          transition:
+            transform 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+            border-color 0.5s ease;
         }
 
         /* Hover effects */
 
         @media (hover: hover) {
           .journey-card:hover {
-            border-color: color-mix(
-              in srgb,
-              var(--color-primary) 45%,
-              transparent
-            );
+            border-color: #39bfd8;
+
+            box-shadow:
+              inset 0 1px 3px rgb(255 255 255 / 90%),
+              0 8px 24px rgb(0 127 156 / 10%);
           }
 
           .journey-card:hover::before {
@@ -192,11 +205,12 @@ export default function HowItWork() {
           }
 
           .journey-card:hover .journey-overlay {
-            opacity: 0.17;
+            opacity: 0.35;
             transform: translate3d(-14px, -10px, 0) rotate(-5deg);
           }
 
           .journey-card:hover .journey-icon {
+            border-color: #80d4e5;
             transform: translate3d(0, -4px, 0);
           }
         }

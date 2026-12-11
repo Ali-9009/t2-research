@@ -123,41 +123,41 @@ export default function Footer() {
   return (
     <footer className="w-full">
       <div className="relative isolate w-full overflow-hidden border-t border-primary/10 bg-accent-light text-secondary">
-        {/* Premium Mesh Gradient */}
+        {/* Light Mesh Gradient */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-20"
           style={{
             background: `
-              radial-gradient(
-                ellipse at 15% 0%,
-                color-mix(in srgb, var(--color-primary) 22%, transparent),
-                transparent 55%
-              ),
-              radial-gradient(
-                ellipse at 95% 45%,
-                color-mix(in srgb, var(--color-primary-light) 35%, transparent),
-                transparent 50%
-              ),
-              radial-gradient(
-                ellipse at 35% 100%,
-                color-mix(in srgb, var(--color-primary) 12%, transparent),
-                transparent 60%
-              ),
-              linear-gradient(
-                135deg,
-                var(--color-accent-light),
-                white 45%,
-                var(--color-accent)
-              )
-            `,
+      radial-gradient(
+        ellipse at 15% 0%,
+        color-mix(in srgb, var(--color-primary) 5%, transparent),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse at 95% 45%,
+        color-mix(in srgb, var(--color-primary-light) 8%, transparent),
+        transparent 50%
+      ),
+      radial-gradient(
+        ellipse at 35% 100%,
+        color-mix(in srgb, var(--color-primary) 4%, transparent),
+        transparent 60%
+      ),
+      linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--color-accent-light) 40%, white),
+        white 50%,
+        color-mix(in srgb, var(--color-accent) 15%, white)
+      )
+    `,
           }}
         />
 
-        {/* Soft Architectural Texture */}
+        {/* Subtle Architectural Texture */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[repeating-linear-gradient(90deg,transparent_0px,transparent_95px,rgba(255,255,255,0.25)_96px,transparent_97px)] opacity-50"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[repeating-linear-gradient(90deg,transparent_0px,transparent_95px,rgba(255,255,255,0.2)_96px,transparent_97px)] opacity-20"
         />
 
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -245,22 +245,6 @@ export default function Footer() {
                 Pursuing scientific discovery through research compounds,
                 transparency, and a commitment to quality.
               </p>
-
-              {/* Brand Signature */}
-              <div className="mt-5 flex items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className="relative flex size-2.5 shrink-0"
-                >
-                  <span className="absolute size-full animate-ping rounded-full bg-primary opacity-40 motion-reduce:animate-none" />
-
-                  <span className="relative size-full rounded-full bg-primary" />
-                </span>
-
-                <p className="font-sans text-sm font-semibold text-primary-dark">
-                  Evidence. Integrity. Innovation.
-                </p>
-              </div>
             </div>
 
             {/* Navigation Columns */}

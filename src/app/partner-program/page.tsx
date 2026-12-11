@@ -12,7 +12,6 @@ import {
   Link2,
   ShieldCheck,
   TrendingUp,
-  Wallet,
 } from "lucide-react";
 
 const tiers = [
@@ -64,40 +63,26 @@ const tiers = [
 
 const benefits = [
   {
-    icon: BarChart3,
-    title: "Referral Insights",
-    description:
-      "Monitor qualifying referrals, sales, and estimated partner earnings.",
-  },
-  {
     icon: Link2,
-    title: "Your Own Link",
-    description:
-      "Share a dedicated referral link with your research community.",
+    title: "Personal Referral Link",
+    description: "Connect your research network through your unique link.",
   },
   {
     icon: FileCheck2,
-    title: "COA Access",
-    description:
-      "Explore available analytical reports and batch-specific research documentation.",
+    title: "Research Documentation",
+    description: "Access available batch-specific COAs and analytical reports.",
   },
   {
     icon: Gift,
-    title: "Creative Resources",
+    title: "Brand Resources",
     description:
-      "Access approved brand imagery and useful partner marketing materials.",
+      "Find approved imagery and materials to share with your audience.",
   },
   {
     icon: Handshake,
-    title: "Partner Assistance",
+    title: "Dedicated Support",
     description:
-      "Get guidance on partnership requirements and program-related questions.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Responsible Growth",
-    description:
-      "Build partnerships aligned with appropriate laboratory research-use guidelines.",
+      "Get help navigating the program and partnership requirements.",
   },
 ];
 
@@ -121,233 +106,189 @@ function EarningsCalculator() {
       id="earnings"
       aria-labelledby="earnings-heading"
       data-aos="fade-up"
-      className="relative mx-auto w-full max-w-[540px] scroll-mt-32"
+      className="relative w-full overflow-hidden rounded-[32px] border border-primary/15 bg-white p-6 sm:p-9"
     >
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-3xl bg-linear-to-br from-accent via-primary/20 to-primary/40"
-      />
-      <div className="relative rounded-3xl border border-primary/15 bg-white p-5 sm:p-7">
-        <header className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
-              <Wallet size={23} strokeWidth={1.7} />
-            </span>
-            <div>
-              <h2
-                id="earnings-heading"
-                className="font-heading text-lg font-bold text-secondary"
-              >
-                Earnings Calculator
-              </h2>
-              <p className="mt-0.5 text-xs text-muted">
-                Explore your referral potential.
-              </p>
-            </div>
-          </div>
-          <span className="rounded-full bg-accent-light px-2.5 py-1 text-[10px] font-semibold text-primary">
-            Estimate
-          </span>
-        </header>
-        <div className="relative isolate mt-6 overflow-hidden rounded-2xl bg-linear-to-br from-accent-light via-accent to-primary/20 p-5 sm:p-6">
-          <div
+      <header className="flex items-center justify-between gap-4">
+        <h2
+          id="earnings-heading"
+          className="font-heading text-lg font-bold text-secondary"
+        >
+          Your earning potential
+        </h2>
+        <TrendingUp
+          size={24}
+          strokeWidth={1.5}
+          className="text-primary"
+          aria-hidden="true"
+        />
+      </header>
+      <div className="mt-8 flex flex-col items-center">
+        <div className="relative aspect-[2/1] w-full max-w-[320px]">
+          <svg
+            viewBox="0 0 320 160"
+            className="absolute inset-0 h-full w-full"
             aria-hidden="true"
-            className="hero-background-grid pointer-events-none absolute inset-0 -z-10"
-          />
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-xs font-medium text-secondary">
-              Estimated Monthly Earnings
-            </p>
-            <TrendingUp size={23} strokeWidth={1.6} className="text-primary" />
-          </div>
-          <p
-            aria-live="polite"
-            className="mt-3 font-heading text-[clamp(2.5rem,5vw,3.5rem)] font-bold leading-none tracking-tight text-primary-dark"
           >
-            {formatCurrency(commission)}
-          </p>
-        </div>
-        <div className="mt-7">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <label
-              htmlFor="referral-sales"
-              className="text-sm font-semibold text-secondary"
+            <path
+              d="M 16 150 A 144 144 0 0 1 304 150"
+              fill="none"
+              stroke="var(--color-accent)"
+              strokeWidth="12"
+              strokeLinecap="round"
+              pathLength="100"
+            />
+            <path
+              d="M 16 150 A 144 144 0 0 1 304 150"
+              fill="none"
+              stroke="var(--color-primary)"
+              strokeWidth="12"
+              strokeLinecap="round"
+              pathLength="100"
+              strokeDasharray={`${percentage} 100`}
+              className="transition-all duration-300"
+            />
+          </svg>
+          <div className="absolute inset-x-0 bottom-1 text-center">
+            <p className="text-xs text-muted">Estimated monthly earnings</p>
+            <p
+              aria-live="polite"
+              className="mt-2 font-heading text-[clamp(1.9rem,4vw,3.2rem)] font-bold leading-none tracking-[-0.055em] text-secondary tabular-nums"
             >
-              Monthly Referral Sales
-            </label>
-            <span className="font-heading font-bold text-primary">
-              {formatCurrency(referralSales)}
-            </span>
-          </div>
-          <input
-            id="referral-sales"
-            type="range"
-            min={0}
-            max={50000}
-            step={100}
-            value={referralSales}
-            onChange={(event) => setReferralSales(Number(event.target.value))}
-            aria-valuetext={formatCurrency(referralSales)}
-            className="mt-5 block h-2 w-full cursor-pointer appearance-none rounded-full accent-primary [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-primary [&::-webkit-slider-thumb]:shadow-md [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-            style={{
-              background: `linear-gradient(to right, var(--color-primary) ${percentage}%, var(--color-accent) ${percentage}%)`,
-            }}
-          />
-          <div className="mt-3 flex justify-between text-[11px] text-muted">
-            <span>$0</span>
-            <span>$25,000</span>
-            <span>$50,000</span>
+              {formatCurrency(commission)}
+            </p>
           </div>
         </div>
-        <dl className="mt-6 grid grid-cols-2 divide-x divide-border border-t border-border pt-5">
-          <div>
-            <dt className="text-xs text-muted">Commission Rate</dt>
-            <dd className="mt-1 font-heading text-2xl font-bold text-secondary">
-              {activeTier.rate}%
-            </dd>
-          </div>
-          <div className="pl-5">
-            <dt className="text-xs text-muted">Partner Level</dt>
-            <dd className="mt-1 font-heading text-xl font-bold text-secondary">
-              {activeTier.name}
-            </dd>
-          </div>
-        </dl>
-        <p className="mt-5 text-[11px] leading-relaxed text-muted">
-          Illustrative estimates on qualifying sales, subject to program
-          approval and terms.
+        <p className="mt-5 rounded-full bg-accent-light px-4 py-2 text-xs font-semibold text-primary-dark">
+          {activeTier.name} · {activeTier.rate}% commission
         </p>
       </div>
+      <div className="mt-8 border-t border-border pt-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <label
+            htmlFor="referral-sales"
+            className="text-sm font-medium text-muted"
+          >
+            Monthly referral sales
+          </label>
+          <span className="font-heading text-xl font-bold text-secondary tabular-nums">
+            {formatCurrency(referralSales)}
+          </span>
+        </div>
+        <input
+          id="referral-sales"
+          type="range"
+          min={0}
+          max={50000}
+          step={100}
+          value={referralSales}
+          onChange={(event) => setReferralSales(Number(event.target.value))}
+          aria-valuetext={formatCurrency(referralSales)}
+          className="mt-5 block w-full"
+          style={{
+            background: `linear-gradient(to right, var(--color-primary) ${percentage}%, var(--color-accent) ${percentage}%)`,
+          }}
+        />
+        <div className="mt-3 flex justify-between text-xs text-muted">
+          <span>$0</span>
+          <span>$25,000</span>
+          <span>$50,000</span>
+        </div>
+      </div>
+      <p className="mt-6 text-xs leading-relaxed text-muted">
+        Illustrative estimates on qualifying sales, subject to program approval
+        and terms.
+      </p>
     </section>
   );
 }
 
 function PartnerHero() {
   return (
-    <header className="relative isolate overflow-hidden bg-white px-4 pt-[calc(var(--header-offset,88px)+32px)] pb-14 sm:px-6 lg:px-8 lg:pb-20">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_85%_45%,var(--color-primary)_0%,transparent_70%)] opacity-10"
-      />
-      <div
-        aria-hidden="true"
-        className="hero-background-grid pointer-events-none absolute inset-0 -z-10"
-      />
-      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-        <div data-aos="fade-up" className="text-center lg:text-left">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-accent-light px-3 py-1.5 text-xs font-semibold text-primary">
-            <Handshake size={15} strokeWidth={1.7} /> Pursuit Partner Program
+    <header className="px-4 py-12 sm:px-6 lg:px-8">
+      <div className="relative isolate mx-auto grid max-w-7xl items-center gap-10 overflow-hidden rounded-[36px] bg-accent-light px-6 py-10 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-14 lg:py-16">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-40 -left-40 -z-10 size-[480px] rounded-full border-[60px] border-primary/5"
+        />
+        <div data-aos="fade-up">
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-primary-dark">
+            T2 Research Labs / Partner Program
           </p>
-          <h1 className="font-heading text-[clamp(2.5rem,5vw,4rem)] font-bold leading-[1.08] tracking-[-0.04em] text-secondary">
-            Shared Vision. <span className="text-primary">Greater Reach.</span>
+          <h1 className="section-heading">
+            Make connections.
+            <br />
+            <span className="text-primary">Create value.</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-lg text-sm leading-[1.8] text-muted sm:text-base lg:mx-0">
-            Connect your research community with T2 Research Labs and explore
-            commission opportunities through qualifying referrals.
+          <p className="mt-5 max-w-md text-sm leading-[1.8] text-muted sm:text-base">
+            Share T2 Research Labs with your research network and earn on
+            qualifying referrals.
           </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-            <Link href="/contact" className="btn-primary">
-              Become a Partner <ArrowUpRight size={17} />
+          <div className="mt-7 flex flex-wrap items-center gap-4">
+            <Link href="/contact" className="btn-primary group">
+              Become a Partner <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
-            <a
-              href="#commission-tiers"
-              className="inline-flex h-12 items-center justify-center rounded-full border border-primary/20 bg-white px-5 text-sm font-semibold text-primary transition-colors hover:bg-accent sm:h-13 sm:px-7"
-            >
-              View Commission Tiers
-            </a>
           </div>
-          <dl className="mx-auto mt-8 grid max-w-lg grid-cols-3 divide-x divide-primary/15 rounded-2xl border border-primary/15 bg-linear-to-br from-accent-light via-white to-accent px-3 py-5 sm:px-5 sm:py-6 lg:mx-0">
-            {[
-              ["18%", "Top example rate"],
-              ["04", "Partner levels"],
-              ["01", "Referral link"],
-            ].map(([value, label]) => (
-              <div
-                key={label}
-                className="group flex flex-col items-center px-2 text-center"
+          <div className="mt-10 flex max-w-md items-center gap-5 sm:gap-7">
+            <div className="relative flex size-28 shrink-0 flex-col items-center justify-center rounded-full border border-primary/30 bg-white/70 sm:size-32">
+              <svg
+                viewBox="0 0 128 128"
+                className="absolute inset-0 size-full -rotate-90"
+                aria-hidden="true"
               >
-                <dd className="bg-linear-to-br from-primary-light to-primary-dark bg-clip-text font-heading text-3xl font-extrabold leading-none tracking-tight text-transparent sm:text-4xl">
-                  {value}
-                </dd>
-
-                <dt className="mt-2 font-sans text-[11px] font-medium leading-tight text-muted sm:text-sm">
-                  {label}
-                </dt>
+                <circle
+                  cx="64"
+                  cy="64"
+                  r="59"
+                  fill="none"
+                  stroke="var(--color-primary)"
+                  strokeWidth="3"
+                  strokeDasharray="285 371"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <span className="text-[10px] uppercase tracking-wider text-muted">
+                Up to
+              </span>
+              <strong className="font-heading text-4xl leading-none tracking-tighter text-primary-dark">
+                18%
+              </strong>
+              <span className="mt-1 text-[10px] text-muted">Example rate</span>
+            </div>
+            <div className="space-y-3">
+              <div className="flex items-center gap-3">
+                <BarChart3
+                  size={20}
+                  strokeWidth={1.6}
+                  className="shrink-0 text-primary"
+                  aria-hidden="true"
+                />
+                <p className="text-sm text-secondary">
+                  <strong>4 partner levels</strong>
+                  <span className="block text-xs text-muted">
+                    Progress with qualifying sales.
+                  </span>
+                </p>
               </div>
-            ))}
-          </dl>
+              <div className="flex items-center gap-3">
+                <Link2
+                  size={20}
+                  strokeWidth={1.6}
+                  className="shrink-0 text-primary"
+                  aria-hidden="true"
+                />
+                <p className="text-sm text-secondary">
+                  <strong>Your own referral link</strong>
+                  <span className="block text-xs text-muted">
+                    One link for your network.
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
         <EarningsCalculator />
       </div>
     </header>
-  );
-}
-
-function CommissionCard({
-  tier,
-  index,
-}: {
-  tier: (typeof tiers)[number];
-  index: number;
-}) {
-  const featured = index === tiers.length - 1;
-  return (
-    <div
-      data-aos="fade-up"
-      data-aos-delay={index * 100}
-      className="group relative isolate flex h-full min-w-0 pb-2 pr-2"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-3 right-0 bottom-0 left-3 -z-10 rounded-2xl bg-linear-to-br from-accent via-primary/20 to-primary/45 transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-1 motion-reduce:transform-none"
-      />
-      <article
-        className={`relative flex w-full min-w-0 flex-col rounded-2xl border p-5 transition-colors duration-300 sm:p-6 ${featured ? "border-primary/25 bg-linear-to-br from-white to-accent" : "border-border bg-white group-hover:border-primary/30"}`}
-      >
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="font-heading text-xl font-bold text-secondary">
-            {tier.name}
-          </h3>
-        </div>
-        <p className="mt-5 font-heading text-[clamp(2.5rem,4vw,3.5rem)] font-bold leading-none tracking-tighter text-primary">
-          {tier.rate}
-          <span className="text-2xl">%</span>
-        </p>
-        <p className="mt-2 text-xs text-muted">Illustrative commission rate</p>
-        <div className="mt-5 border-y border-primary/10 py-4">
-          <p className="text-[11px] text-muted">Monthly qualifying sales</p>
-          <p className="mt-1 text-sm font-semibold text-secondary">
-            {tier.range}
-          </p>
-        </div>
-        <ul className="mt-5 flex-1 space-y-3">
-          {tier.perks.map((perk) => (
-            <li
-              key={perk}
-              className="flex items-start gap-2 text-sm leading-relaxed text-secondary"
-            >
-              <Check
-                size={16}
-                strokeWidth={2}
-                className="mt-0.5 shrink-0 text-primary"
-                aria-hidden="true"
-              />
-              {perk}
-            </li>
-          ))}
-        </ul>
-        <Link
-          href="/contact"
-          className={
-            featured
-              ? "btn-primary mt-7 w-full px-3!"
-              : "mt-7 inline-flex h-12 w-full items-center justify-center rounded-full border border-primary/20 bg-primary px-3 text-sm font-semibold text-white transition-colors hover:bg-primary hover:text-white"
-          }
-        >
-          Become a Partner
-        </Link>
-      </article>
-    </div>
   );
 }
 
@@ -356,33 +297,103 @@ function CommissionTiers() {
     <section
       id="commission-tiers"
       aria-labelledby="commission-heading"
-      className="scroll-mt-32 px-4 sm:px-6 lg:px-8 "
+      className="scroll-mt-32 px-4 sm:px-6 lg:px-8"
     >
-      <div className="mx-auto max-w-7xl">
-        <header data-aos="fade-up" className="text-center">
-          <h2 id="commission-heading" className="section-heading">
-            Your Reach. <span className="text-primary">Your Rewards.</span>
-          </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-muted sm:text-base">
-            Four illustrative partner levels, with benefits that grow alongside
-            qualifying referrals.
+      <div className="mx-auto max-w-7xl grid gap-8 lg:grid-cols-[0.65fr_1.35fr] lg:gap-14">
+        <header
+          data-aos="fade-up"
+          className="lg:sticky lg:top-32 lg:self-start"
+        >
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary-dark">
+            Commission structure
           </p>
+          <h2 id="commission-heading" className="section-heading">
+            Progress at <span className="text-primary">your own pace.</span>
+          </h2>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted sm:text-base">
+            Four levels of partnership. Greater qualifying sales unlock higher
+            illustrative commission rates and additional resources.
+          </p>
+          <Link href="/contact" className="btn-primary mt-6">
+            Become a Partner <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
         </header>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
-          {tiers.map((tier, index) => (
-            <CommissionCard key={tier.name} tier={tier} index={index} />
-          ))}
-        </div>
-        <div className="mt-6 flex items-start gap-3 rounded-xl border border-primary/10 bg-accent-light p-4">
-          <ShieldCheck
-            size={19}
-            strokeWidth={1.7}
-            className="mt-0.5 shrink-0 text-primary"
-          />
-          <p className="text-xs leading-relaxed text-muted">
+        <div>
+          <div className="relative space-y-3 pl-4 sm:pl-8">
+            <div
+              aria-hidden="true"
+              className="absolute bottom-8 left-0 top-8 w-px bg-primary/25 sm:left-2"
+            />
+            {tiers.map((tier, index) => (
+              <article
+                key={tier.name}
+                data-aos="fade-up"
+                data-aos-delay={index * 70}
+                className={`group relative rounded-[24px] border p-5 sm:p-6 ${index === 3 ? "border-primary/30 bg-accent-light" : "border-border bg-white hover:border-primary/30"}`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[21px] top-8 size-2.5 rounded-full border-2 border-white bg-primary ring-2 ring-primary/25 sm:-left-[29px]"
+                />
+                <div className="grid items-center gap-4 sm:grid-cols-[1fr_auto]">
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
+                      Level 0{index + 1}
+                    </p>
+                    <h3 className="mt-1 font-heading text-xl font-bold text-secondary">
+                      {tier.name}
+                    </h3>
+                    <p className="mt-1 text-xs text-muted">
+                      {tier.range} in qualifying sales
+                    </p>
+                  </div>
+                  <div className="sm:text-right">
+                    <p className="font-heading text-4xl font-bold leading-none tracking-tighter text-primary-dark">
+                      {tier.rate}
+                      <span className="text-xl">%</span>
+                    </p>
+                    <p className="mt-1 text-[11px] text-muted">
+                      Example commission
+                    </p>
+                  </div>
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="mt-4 h-1 overflow-hidden rounded-full bg-primary/10"
+                >
+                  <div
+                    className="h-full rounded-full bg-primary"
+                    style={{ width: `${(tier.rate / 18) * 100}%` }}
+                  />
+                </div>
+                <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                  {tier.perks.map((perk) => (
+                    <li
+                      key={perk}
+                      className="flex items-start gap-1.5 text-xs leading-relaxed text-secondary/90"
+                    >
+                      <Check
+                        size={14}
+                        strokeWidth={1.8}
+                        className="mt-0.5 shrink-0 text-primary"
+                        aria-hidden="true"
+                      />
+                      {perk}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <p className="mt-5 flex items-start gap-2 text-xs leading-relaxed text-muted">
+            <ShieldCheck
+              size={17}
+              className="mt-0.5 shrink-0 text-primary"
+              aria-hidden="true"
+            />
             Rates and benefits are illustrative. Final eligibility, commission
-            terms, discount codes and partner resources are subject to the
-            approved partner agreement.
+            terms, discount codes and resources are subject to the approved
+            partner agreement.
           </p>
         </div>
       </div>
@@ -390,47 +401,225 @@ function CommissionTiers() {
   );
 }
 
+function BenefitArt({ index }: { index: number }) {
+  return (
+    <svg
+      viewBox="0 0 240 110"
+      fill="none"
+      className="h-28 w-full text-primary"
+      aria-hidden="true"
+    >
+      {index === 0 ? (
+        <>
+          <path
+            d="M20 91H220M20 60H220M20 29H220"
+            stroke="currentColor"
+            strokeOpacity=".12"
+            strokeDasharray="4 5"
+          />
+          {[28, 42, 35, 62, 54, 79, 90].map((h, i) => (
+            <rect
+              key={i}
+              x={26 + i * 28}
+              y={98 - h}
+              width="17"
+              height={h}
+              rx="4"
+              fill="currentColor"
+              opacity={0.18 + i * 0.1}
+            />
+          ))}
+        </>
+      ) : index === 1 ? (
+        <>
+          <rect
+            x="40"
+            y="34"
+            width="100"
+            height="44"
+            rx="22"
+            stroke="currentColor"
+            strokeWidth="7"
+            opacity=".3"
+            transform="rotate(-15 90 56)"
+          />
+          <rect
+            x="100"
+            y="34"
+            width="100"
+            height="44"
+            rx="22"
+            stroke="currentColor"
+            strokeWidth="7"
+            transform="rotate(-15 150 56)"
+          />
+        </>
+      ) : index === 2 ? (
+        <>
+          <rect
+            x="79"
+            y="15"
+            width="91"
+            height="83"
+            rx="9"
+            fill="currentColor"
+            opacity=".12"
+          />
+          <rect
+            x="67"
+            y="8"
+            width="91"
+            height="83"
+            rx="9"
+            fill="white"
+            stroke="currentColor"
+            strokeOpacity=".5"
+          />
+          <path
+            d="M82 29H140M82 42H132M82 55H116"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeLinecap="round"
+            opacity=".45"
+          />
+          <circle cx="139" cy="70" r="15" fill="currentColor" />
+          <path
+            d="m132 70 5 5 9-10"
+            stroke="white"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+        </>
+      ) : index === 3 ? (
+        <>
+          <rect
+            x="48"
+            y="24"
+            width="85"
+            height="62"
+            rx="8"
+            fill="currentColor"
+            opacity=".16"
+            transform="rotate(-12 90 55)"
+          />
+          <rect
+            x="105"
+            y="17"
+            width="85"
+            height="70"
+            rx="8"
+            fill="white"
+            stroke="currentColor"
+            strokeOpacity=".6"
+            transform="rotate(9 147 52)"
+          />
+          <circle cx="151" cy="38" r="8" fill="currentColor" opacity=".6" />
+          <path
+            d="m115 73 23-23 16 13 12-8 15 22"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+        </>
+      ) : index === 4 ? (
+        <>
+          <rect
+            x="37"
+            y="20"
+            width="114"
+            height="48"
+            rx="15"
+            fill="currentColor"
+            opacity=".15"
+          />
+          <path d="m55 66 0 12 16-12" fill="currentColor" opacity=".15" />
+          <rect
+            x="93"
+            y="47"
+            width="111"
+            height="43"
+            rx="15"
+            fill="white"
+            stroke="currentColor"
+            strokeOpacity=".6"
+          />
+          {[115, 132, 149].map((x) => (
+            <circle key={x} cx={x} cy="69" r="3" fill="currentColor" />
+          ))}
+        </>
+      ) : (
+        <>
+          <circle
+            cx="120"
+            cy="55"
+            r="48"
+            stroke="currentColor"
+            strokeOpacity=".15"
+          />
+          <circle
+            cx="120"
+            cy="55"
+            r="38"
+            stroke="currentColor"
+            strokeOpacity=".3"
+            strokeDasharray="3 5"
+          />
+          <path
+            d="M120 24 148 35V56C148 74 132 85 120 91 108 85 92 74 92 56V35Z"
+            fill="currentColor"
+            opacity=".15"
+            stroke="currentColor"
+            strokeWidth="2"
+          />
+          <path
+            d="m107 56 9 9 17-19"
+            stroke="currentColor"
+            strokeWidth="4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </>
+      )}
+    </svg>
+  );
+}
+
 function PartnerBenefits() {
   return (
     <section
       aria-labelledby="benefits-heading"
-      className="px-4 py-10 sm:px-6 lg:px-8 lg:py-14"
+      className="px-4 py-12 sm:px-6 lg:px-8 md:py-16"
     >
       <div className="mx-auto max-w-7xl">
-        <header data-aos="fade-up" className="text-center">
+        <header
+          data-aos="fade-up"
+          className="mb-8 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between"
+        >
           <h2 id="benefits-heading" className="section-heading">
-            More Than <span className="text-primary">a Referral.</span>
+            Built around <span className="text-primary">your success.</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-muted sm:text-base">
-            Resources and support for responsible research partnerships.
+          <p className="max-w-sm text-sm leading-relaxed text-muted sm:text-base">
+            The tools and support behind responsible research partnerships.
           </p>
         </header>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-fr">
           {benefits.map(({ icon: Icon, title, description }, index) => (
-            <div
+            <article
               key={title}
               data-aos="fade-up"
-              data-aos-delay={(index % 3) * 100}
-              className="group relative isolate flex h-full min-w-0 pb-2 pr-2"
+              data-aos-delay={(index % 3) * 80}
+              className="group relative flex min-w-0 flex-col overflow-hidden rounded-[28px] border border-primary/10 bg-white p-6 transition-colors hover:border-primary/30 sm:p-7"
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-3 right-0 bottom-0 left-3 -z-10 rounded-2xl bg-linear-to-br from-accent via-primary/15 to-primary/40 transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-1 motion-reduce:transform-none"
-              />
-              <article className="relative flex w-full flex-col rounded-2xl border border-border bg-white p-5 transition-colors duration-300 group-hover:border-primary/30 sm:p-7">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-light text-primary transition-colors group-hover:bg-accent">
-                    <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
-                  </span>
-                </div>
-                <h3 className="mt-5 font-heading text-lg font-bold tracking-tight text-secondary transition-colors group-hover:text-primary sm:text-xl">
-                  {title}
-                </h3>
-                <p className="mt-2 text-sm leading-[1.75] text-muted">
-                  {description}
-                </p>
-              </article>
-            </div>
+              <div className="my-2 flex flex-1 items-center rounded-2xl bg-accent-light/60 px-2 transition-transform duration-500 motion-safe:group-hover:scale-[1.03]">
+                <BenefitArt index={index + 1} />
+              </div>
+              <h3 className="font-heading text-lg font-bold tracking-tight text-secondary">
+                {title}
+              </h3>
+              <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
+                {description}
+              </p>
+            </article>
           ))}
         </div>
       </div>

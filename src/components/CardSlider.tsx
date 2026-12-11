@@ -177,7 +177,7 @@ export default function CardSlider({
     <section
       id="research-favorites"
       aria-labelledby="research-favorites-title"
-      className="relative isolate overflow-hidden bg-linear-to-br from-accent-light via-white to-primary/10 px-4 py-12 sm:px-6 md:py-16 lg:px-8"
+      className="relative isolate overflow-hidden bg-linear-to-br from-accent-light via-white to-primary/10 px-4 py-12 sm:px-6 md:py-14 lg:px-8"
     >
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
